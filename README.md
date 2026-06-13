@@ -36,6 +36,12 @@ A fully **local** Retrieval-Augmented Generation app — no cloud, no API keys, 
 
 ## Step 2 — Clone and run the app
 
+First, make sure **Git** is installed: [git-scm.com](https://git-scm.com/downloads)
+
+### Mac / Linux
+
+Open Terminal and run:
+
 ```bash
 git clone https://github.com/mitianraushan-oss/local-rag-app.git
 cd local-rag-app
@@ -44,6 +50,21 @@ chmod +x start.sh
 ```
 
 `start.sh` creates a virtual environment, installs dependencies, and starts the server automatically.
+
+### Windows
+
+`start.sh` is a bash script and won't run on Windows. Use these steps in **Command Prompt** or **PowerShell** instead:
+
+```cmd
+git clone https://github.com/mitianraushan-oss/local-rag-app.git
+cd local-rag-app
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+> If `python` is not recognized, try `python3`. If neither works, reinstall Python from [python.org](https://www.python.org/downloads/) and check **"Add Python to PATH"** during installation.
 
 Open **http://localhost:8000** in your browser.
 
@@ -59,14 +80,14 @@ Open **http://localhost:8000** in your browser.
 
 ---
 
-## Manual setup (without start.sh)
+## Stopping and restarting the server
 
-```bash
-python3 -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
+Press `Ctrl+C` in the terminal to stop. To restart:
+
+- **Mac/Linux:** `./start.sh` (or `source venv/bin/activate && uvicorn main:app --host 0.0.0.0 --port 8000 --reload`)
+- **Windows:** `venv\Scripts\activate` then `uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+
+Your uploaded documents and vector index are saved in `chroma_db/` — they persist across restarts.
 
 ---
 
@@ -138,9 +159,18 @@ Then open `http://localhost:8001`.
 **ChromaDB error on startup**
 - Delete the `chroma_db/` folder and restart — it will rebuild when you re-upload documents
 
-**Windows users**
-- Replace `./start.sh` with the manual setup steps above
-- Use `venv\Scripts\activate` instead of `source venv/bin/activate`
+**Windows — `python` not recognized**
+- Reinstall Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"** during setup
+- Open a new terminal after installing and try again
+
+**Windows — `venv\Scripts\activate` blocked by execution policy**
+- Run this once in PowerShell as Administrator, then retry:
+  ```powershell
+  Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+  ```
+
+**Windows — encoding errors when reading documents**
+- This is a known issue with some `.doc` files on Windows; convert them to `.docx` or `.pdf` first
 
 ---
 
