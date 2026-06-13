@@ -1,0 +1,29 @@
+# Virtual environments
+venv/
+rag_venv/
+.venv/
+env/
+
+# Uploaded documents (user data — start fresh locally)
+uploads/
+
+# ChromaDB vector index (rebuilt when you upload docs)
+chroma_db/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Env files
+.env
+*.env
