@@ -8,6 +8,8 @@ A fully **local** Retrieval-Augmented Generation app — no cloud, no API keys, 
 - Supports **PDF, DOCX, DOC, TXT, MD, CSV** uploads
 - Dark chat UI — runs in the browser at `http://localhost:8000`
 
+![Local RAG App UI](docs/demo.png)
+
 ---
 
 ## Prerequisites
